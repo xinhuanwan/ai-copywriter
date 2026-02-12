@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 限时福利 · AI文案生成器免费用</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header .badge {
+            display: inline-block;
+            background: #ff6b6b;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .countdown {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .countdown h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .countdown .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .countdown .time-block {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .countdown .time-block .number {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .countdown .time-block .label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .benefit {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .benefit h3 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .benefit-list {
+            list-style: none;
+        }
+        
+        .benefit-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .benefit-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .benefit-list .check {
+            color: #28a745;
+            font-size: 20px;
+        }
+        
+        .benefit-list .price {
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .benefit-list .current {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .benefit-list .original {
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        .share {
+            background: #fff3cd;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .share h3 {
+            text-align: center;
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .share p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .share-steps {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        
+        .share-step {
+            text-align: center;
+        }
+        
+        .share-step .icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 20px;
+        }
+        
+        .share-step p {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .share-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .share-btn:hover {
+            background: #218838;
+        }
+        
+        .share-btn.secondary {
+            background: #667eea;
+        }
+        
+        .share-btn.secondary:hover {
+            background: #5568d3;
+        }
+        
+        .usage {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .footer {
+            padding: 20px;
+            text-align: center;
+            background: #f8f9ff;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎁 限时福利</h1>
+            <p>AI文案生成器 · 免费使用</p>
+            <span class="badge">🔥 仅剩 247 份</span>
+        </div>
+        
+        <div class="content">
+            <div class="countdown">
+                <h2>⏰ 优惠倒计时</h2>
+                <div class="timer">
+                    <div class="time-block">
+                        <div class="number" id="hours">23</div>
+                        <div class="label">时</div>
+                    </div>
+                    <div class="time-block">
+                        <div class="number" id="minutes">59</div>
+                        <div class="label">分</div>
+                    </div>
+                    <div class="time-block">
+                        <div class="number" id="seconds">59</div>
+                        <div class="label">秒</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="benefit">
+                <h3>🎁 免费版权益</h3>
+                <ul class="benefit-list">
+                    <li>
+                        <span class="check">✅</span>
+                        <span>小红书种草笔记生成</span>
+                    </li>
+                    <li>
+                        <span class="check">✅</span>
+                        <span>抖音/快手脚本生成</span>
+                    </li>
+                    <li>
+                        <span class="check">✅</span>
+                        <span>直播话术模板</span>
+                    </li>
+                    <li>
+                        <span class="check">✅</span>
+                        <span>电商产品描述</span>
+                    </li>
+                    <div class="price">
+                        <span class="current">¥0</span>
+                        <span class="original">¥99/月</span>
+                    </div>
+                </ul>
+            </div>
+            
+            <div class="share">
+                <h3>🚀 分享赚更多</h3>
+                <p>分享给朋友，双方各得3天VIP！</p>
+                
+                <div class="share-steps">
+                    <div class="share-step">
+                        <div class="icon">📤</div>
+                        <p>分享链接</p>
+                    </div>
+                    <div class="share-step">
+                        <div class="icon">👥</div>
+                        <p>朋友注册</p>
+                    </div>
+                    <div class="share-step">
+                        <div class="icon">🎁</div>
+                        <p>双方得VIP</p>
+                    </div>
+                </div>
+                
+                <button class="share-btn" onclick="shareToFriends()">
+                    📤 生成分享链接
+                </button>
+                <button class="share-btn secondary" onclick="shareToMoments()">
+                    📕 分享到朋友圈
+                </button>
+            </div>
+            
+            <div class="usage">
+                <p>已有 1,247 人使用 | 98% 好评率</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 AI文案生成器 · All Rights Reserved</p>
+        </div>
+    </div>
+    
+    <script>
+        // 倒计时
+        function updateCountdown() {
+            const now = new Date();
+            const end = new Date();
+            end.setHours(24, 0, 0, 0);
+            
+            const diff = end - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // 分享功能
+        function shareToFriends() {
+            const link = window.location.href;
+            
+            const text = `🔥发现一个超好用的AI文案生成器！
+
+📕 小红书 · 🎵 抖音 · 🎥 直播
+10秒生成专业文案！
+
+免费用！冲！
+🔗 ${link}`;
+            
+            // 复制链接
+            navigator.clipboard.writeText(text).then(() => {
+                alert('📋 推广文案已复制！\n\n快去分享给朋友吧！');
+            }).catch(() => {
+                alert(`🔗 链接：${link}\n\n复制以上文案去分享！`);
+            });
+        }
+        
+        function shareToMoments() {
+            const link = window.location.href;
+            
+            const text = `姐妹们！发现一个超好用的AI文案生成器！
+
+📝 10秒生成小红书笔记、抖音脚本、直播话术
+关键是免费！🌟
+
+🔗 点击链接免费用：` + link;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('📋 文案已复制！\n\n打开朋友圈粘贴分享！');
+            });
+        }
+    </script>
+</body>
+</html>
